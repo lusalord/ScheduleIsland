@@ -40,7 +40,7 @@ struct ScheduleEditorView: View {
                         }
                     }
                     Section {
-                        Text("Mac과 iPhone은 SwiftData + CloudKit으로 자동 동기화됩니다.")
+                        Text("iPhone과 iPad는 SwiftData + CloudKit으로 자동 동기화됩니다.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -149,9 +149,6 @@ struct BlockEditorSheet: View {
             }
             .onAppear { load() }
         }
-        #if os(macOS)
-        .frame(minWidth: 420, minHeight: 360)
-        #endif
     }
 
     private func load() {

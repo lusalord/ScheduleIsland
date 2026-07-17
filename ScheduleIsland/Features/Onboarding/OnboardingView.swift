@@ -29,13 +29,8 @@ struct OnboardingView: View {
     private var stepCopy: String {
         switch step {
         case 0: return "시간 시작에 알려면 알림 권한이 필요합니다."
-        case 1: return "샘플 평일 시간표가 준비되어 있습니다. Mac과 iPhone은 iCloud로 동기화됩니다."
-        default:
-            #if os(iOS)
-            return "오늘 화면에서 Island를 켜면 Dynamic Island·잠금 화면에 지금/다음 교시가 표시됩니다."
-            #else
-            return "Mac에서 시간표를 편집하면 iPhone Live Activity에도 반영됩니다."
-            #endif
+        case 1: return "샘플 평일 시간표가 준비되어 있습니다. iPhone과 iPad는 iCloud로 동기화됩니다."
+        default: return "오늘 화면에서 Island를 켜면 Dynamic Island·잠금 화면에 지금/다음 교시가 표시됩니다."
         }
     }
 

@@ -1,11 +1,10 @@
 # Schedule Island
 
-하루 시간표를 **Mac과 iPhone에서 편집·동기화**하고, iPhone에서는 **Dynamic Island / 잠금 화면 Live Activity**로 지금·다음 교시를 보여주는 앱입니다.
+하루 시간표를 **iPhone과 iPad에서 편집·동기화**하고, iPhone에서는 **Dynamic Island / 잠금 화면 Live Activity**로 지금·다음 교시를 보여주는 앱입니다.
 
 | 플랫폼 | 역할 |
 |--------|------|
 | **iOS 17+** | 시간표 CRUD, 로컬 알림, Live Activity (레퍼런스 디자인) |
-| **macOS 14+** | 동일 시간표 CRUD (데스크탑 편집) |
 | **동기화** | **SwiftData + CloudKit** (`iCloud.com.scheduleisland.app`) |
 
 > Windows에서는 Xcode 빌드가 불가능합니다. 아래 단계는 **Mac**에서 진행하세요.
@@ -15,7 +14,7 @@
 ### 1. 준비물
 - macOS + Xcode 15+
 - [Apple Developer](https://developer.apple.com) 계정
-- 같은 **Apple ID**로 Mac·iPhone iCloud 로그인 (동기화 테스트용)
+- 같은 **Apple ID**로 iPhone·iPad iCloud 로그인 (동기화 테스트용)
 
 ### 2. 프로젝트 생성
 
@@ -28,16 +27,16 @@ xcodegen generate
 open ScheduleIsland.xcodeproj
 ```
 
-XcodeGen 없이 수동으로도 가능합니다: File → New → Project → App (iOS) / App (macOS) 후 이 폴더의 소스를 타깃에 추가하고 Widget Extension을 붙입니다. `project.yml`이 타깃·entitlement 기준입니다.
+XcodeGen 없이 수동으로도 가능합니다: File → New → Project → App (iOS) 후 이 폴더의 소스를 타깃에 추가하고 Widget Extension을 붙입니다. `project.yml`이 타깃·entitlement 기준입니다.
 
 ### 3. Signing & Capabilities
 
-**두 앱 타깃 공통** (`ScheduleIsland` iOS, `ScheduleIslandMac`):
+**앱 타깃** (`ScheduleIsland`):
 
 1. Signing & Capabilities → Team 선택  
 2. **iCloud** → CloudKit 체크 → 컨테이너 `iCloud.com.scheduleisland.app` 생성/선택  
 3. **App Groups** → `group.com.scheduleisland.app`  
-4. Bundle ID: `com.scheduleisland.app` (Mac/iOS 동일 권장 — CloudKit 동기화에 유리)
+4. Bundle ID: `com.scheduleisland.app`
 
 **iOS만:**
 - Push Notifications (선택, 원격 Live Activity 갱신 시)
@@ -51,10 +50,9 @@ XcodeGen 없이 수동으로도 가능합니다: File → New → Project → Ap
 | Scheme | 기기 |
 |--------|------|
 | `ScheduleIsland` | iPhone (실기기 권장 — Dynamic Island는 14 Pro+) |
-| `ScheduleIslandMac` | My Mac |
 
-1. Mac에서 시간표 수정 → 저장  
-2. iPhone 앱을 포그라운드로 가져와 동기화 확인 (네트워크·iCloud 계정 동일)  
+1. iPhone 또는 iPad에서 시간표 수정 → 저장
+2. 다른 iOS 기기의 앱을 포그라운드로 가져와 동기화 확인 (네트워크·iCloud 계정 동일)
 3. iPhone **오늘** 탭 → **Island 시작**
 
 ### 5. CloudKit 디버깅
@@ -68,7 +66,7 @@ XcodeGen 없이 수동으로도 가능합니다: File → New → Project → Ap
 ScheduleIsland/
 ├── project.yml                 # XcodeGen
 ├── Config/                     # entitlements, Info.plist
-├── ScheduleIsland/             # 공유 앱 UI (iOS+macOS, #if os)
+├── ScheduleIsland/             # iOS 앱 UI
 │   ├── Models/                 # SwiftData + CloudKit
 │   ├── Services/               # 알림, Live Activity
 │   └── Features/

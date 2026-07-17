@@ -25,9 +25,6 @@ struct ScheduleIslandApp: App {
                 }
         }
         .modelContainer(container)
-        #if os(macOS)
-        .defaultSize(width: 980, height: 680)
-        #endif
     }
 }
 
