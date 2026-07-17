@@ -1,0 +1,11 @@
+.DS_Store
+build/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+!project.yml
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+Pods/
+.idea/
